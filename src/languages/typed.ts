@@ -1,8 +1,8 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
 /** Languages that write `Type name`, `name: Type`, or a keyword and the name. */
-export const typed: LanguagePlugin = {
+export const typed: LanguageRules = {
   extensions: [".java", ".kt", ".kts", ".cs", ".dart", ".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".m", ".swift", ".scala", ".rs", ".php", ".groovy", ".zig"],
   comments: ["//"],
   declares: patterns(

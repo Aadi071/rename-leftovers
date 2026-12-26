@@ -1,7 +1,7 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const go: LanguagePlugin = {
+export const go: LanguageRules = {
   extensions: [".go"],
   comments: ["//"],
   declares: patterns(

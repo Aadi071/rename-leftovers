@@ -1,4 +1,4 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { settings, shell, sql } from "./data.js";
 import { go } from "./go.js";
 import { javascript } from "./javascript.js";
@@ -7,10 +7,10 @@ import { python } from "./python.js";
 import { ruby } from "./ruby.js";
 import { typed } from "./typed.js";
 
-export const LANGUAGES: LanguagePlugin[] = [javascript, python, go, typed, ruby, shell, sql, settings];
+export const LANGUAGES: LanguageRules[] = [javascript, python, go, typed, ruby, shell, sql, settings];
 
 /** For files of an unknown kind, such as GraphQL, Protocol Buffers or Prisma. */
-const unknown: LanguagePlugin = {
+const unknown: LanguageRules = {
   extensions: [],
   data: true,
   declares: patterns(
@@ -25,7 +25,7 @@ const unknown: LanguagePlugin = {
 const byExtension = new Map(LANGUAGES.flatMap((language) => language.extensions.map((extension) => [extension, language] as const)));
 const byName = [...byExtension].filter(([extension]) => !extension.startsWith("."));
 
-export function languageOf(file: string): LanguagePlugin {
+export function languageOf(file: string): LanguageRules {
   const name = file.slice(file.lastIndexOf("/") + 1);
   // `.env.example` and `.env.production` are env files too.
   if (/^\.env(?:$|\.)/.test(name)) return settings;
@@ -43,4 +43,4 @@ const kept = patterns(
 );
 
 /** Does this line show that the name still exists? This is wider than a declaration, so that the tool stays silent when it is not sure. */
-export const keepsAlive = (language: LanguagePlugin, line: string, name: string): boolean => language.declares(line, name) || kept(line, name);
+export const keepsAlive = (language: LanguageRules, line: string, name: string): boolean => language.declares(line, name) || kept(line, name);

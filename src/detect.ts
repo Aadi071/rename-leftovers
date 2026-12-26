@@ -2,7 +2,7 @@ import { wordDiff, movedFiles } from "./git.js";
 import { languageOf } from "./languages/index.js";
 import { escaped } from "./languages/patterns.js";
 import { words } from "./names.js";
-import type { LanguagePlugin, Rename } from "./types.js";
+import type { LanguageRules, Rename } from "./types.js";
 import { placesIn } from "./where.js";
 
 /** A rename that the diff suggests. It only counts when the old name is not declared anywhere any more. */
@@ -32,7 +32,7 @@ const TOKEN = /[\w$]+|[^\s]/g;
 /** In a larger change, a name must be replaced at least twice. */
 const LARGE = 50_000;
 
-const declaresOutsideComment = (language: LanguagePlugin, { file, text }: Line, name: string): boolean =>
+const declaresOutsideComment = (language: LanguageRules, { file, text }: Line, name: string): boolean =>
   language.declares(text, name) && !["comment", "docs"].includes(placesIn(file, text, language)(Math.max(0, text.search(new RegExp(`(?<!\\w)${escaped(name)}(?![\\w$])`)))));
 
 /** Read Git's word diff: which names took the place of others, and the changed lines before and after. */

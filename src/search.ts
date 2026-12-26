@@ -2,7 +2,7 @@ import path from "node:path/posix";
 import { keepsAlive, languageOf } from "./languages/index.js";
 import { escaped } from "./languages/patterns.js";
 import { conceptOf, isName, replaceConcept, spellings, words, type Concept } from "./names.js";
-import type { Group, LanguagePlugin, Leftover, Rename, Where } from "./types.js";
+import type { Group, LanguageRules, Leftover, Rename, Where } from "./types.js";
 import { isDocs, placesIn } from "./where.js";
 
 export interface Target extends Rename {
@@ -77,7 +77,7 @@ export function search(targets: Target[], options: { concept: boolean; allow: Se
     },
   };
 
-  function look(file: string, text: string, language: LanguagePlugin, inPath = false): void {
+  function look(file: string, text: string, language: LanguageRules, inPath = false): void {
     const taken = new Set<number>();
     const lines = lineFinder(text);
     const whereIs = placesIn(file, text, language);
@@ -161,7 +161,7 @@ function isWhole(text: string, at: number, { text: form, suggestion }: Form): bo
   return true;
 }
 
-function stillThere(text: string, at: number, name: string, where: Where, language: LanguagePlugin, line: string): boolean {
+function stillThere(text: string, at: number, name: string, where: Where, language: LanguageRules, line: string): boolean {
   // A key can be in quotes, but a name inside a longer text says nothing.
   if (where === "comment" || (where === "string" && !(/["'`]/.test(text[at - 1] ?? "") && /["'`]/.test(text[at + name.length] ?? "")))) return false;
   return keepsAlive(language, line, name);

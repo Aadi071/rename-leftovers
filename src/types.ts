@@ -48,7 +48,7 @@ export interface Report {
   unread: { file: string; problem: string }[];
 }
 
-export interface LanguagePlugin {
+export interface LanguageRules {
   /** With the dot, such as ".py". A name without one, such as "Dockerfile", is the start of a file name. */
   extensions: string[];
   /** Does this line declare the name? */

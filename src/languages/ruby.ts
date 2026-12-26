@@ -1,7 +1,7 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const ruby: LanguagePlugin = {
+export const ruby: LanguageRules = {
   extensions: [".rb", ".rake", ".ex", ".exs"],
   comments: ["#"],
   history: ["**/db/migrate/**", "**/priv/repo/migrations/**"],

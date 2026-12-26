@@ -1,7 +1,7 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const python: LanguagePlugin = {
+export const python: LanguageRules = {
   extensions: [".py", ".pyi", ".pyx"],
   comments: ["#"],
   history: ["**/alembic/versions/**"],

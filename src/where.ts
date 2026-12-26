@@ -1,5 +1,5 @@
 import { escaped } from "./languages/patterns.js";
-import type { LanguagePlugin, Where } from "./types.js";
+import type { LanguageRules, Where } from "./types.js";
 
 const DOCS = /\.(?:mdx?|markdown|rst|adoc|txt|html?|tex|org)$/i;
 export const isDocs = (file: string): boolean => DOCS.test(file) || /(^|\/)README$/i.test(file);
@@ -21,9 +21,9 @@ const BLOCK = /\/\*[^]*?(?:\*\/|$(?![^]))|<!--[^]*?(?:-->|$(?![^]))/;
 const REGEX = /(?<=(?:^|[(,=:[!&|?{};]|\breturn)[ \t]*)\/(?![*/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\//;
 const TEMPLATE = /[`{}]/;
 
-const scanners = new Map<LanguagePlugin, RegExp>();
+const scanners = new Map<LanguageRules, RegExp>();
 
-function scannerOf(language: LanguagePlugin): RegExp {
+function scannerOf(language: LanguageRules): RegExp {
   let scanner = scanners.get(language);
   if (!scanner) {
     const marks = language.comments ?? [];
@@ -35,7 +35,7 @@ function scannerOf(language: LanguagePlugin): RegExp {
 }
 
 /** The comments and strings of a file, in order. This is not a parser: it only knows how they start and end. */
-function spansOf(text: string, language: LanguagePlugin): Span[] {
+function spansOf(text: string, language: LanguageRules): Span[] {
   const spans: Span[] = [];
   const scanner = scannerOf(language);
   scanner.lastIndex = 0;
@@ -73,7 +73,7 @@ function spansOf(text: string, language: LanguagePlugin): Span[] {
 }
 
 /** Tells for places in a file whether they are in code, in a comment or in a string. */
-export function placesIn(file: string, text: string, language: LanguagePlugin): (index: number) => Where {
+export function placesIn(file: string, text: string, language: LanguageRules): (index: number) => Where {
   if (isDocs(file)) return () => "docs";
   if (language.data) return () => "other";
   // Only worked out for a file in which a name was found, and only once.

@@ -1,7 +1,7 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const javascript: LanguagePlugin = {
+export const javascript: LanguageRules = {
   extensions: [".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte", ".astro"],
   comments: ["//"],
   declares: patterns(

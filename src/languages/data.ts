@@ -1,7 +1,7 @@
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const shell: LanguagePlugin = {
+export const shell: LanguageRules = {
   extensions: [".sh", ".bash", ".zsh", ".fish", ".ps1", ".bat", ".cmd", "Makefile", "Dockerfile", "Containerfile"],
   data: true,
   declares: patterns(
@@ -12,7 +12,7 @@ export const shell: LanguagePlugin = {
   ),
 };
 
-export const sql: LanguagePlugin = {
+export const sql: LanguageRules = {
   extensions: [".sql"],
   data: true,
   history: ["**/db/migration/**"],
@@ -23,7 +23,7 @@ export const sql: LanguagePlugin = {
   ),
 };
 
-export const settings: LanguagePlugin = {
+export const settings: LanguageRules = {
   extensions: [".env", ".yml", ".yaml", ".json", ".jsonc", ".json5", ".toml", ".ini", ".cfg", ".conf", ".properties", ".tf", ".hcl"],
   data: true,
   declares: patterns(/^\s*(?:export\s+|-\s+)?["']?(?:[\w-]+\.)*NAME["']?\s*[:=]/, /[{,]\s*["']?NAME["']?\s*[:=]/, /^\s*(?:variable|resource|output)\b.*"NAME"/),
