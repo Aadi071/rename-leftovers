@@ -3,7 +3,7 @@
 The search itself works for every language. With `--base`, the tool also has to know whether a line declares a name. That is what a language file does.
 
 ```ts
-export interface LanguagePlugin {
+export interface LanguageRules {
   extensions: string[];
   declares(line: string, name: string): boolean;
   comments?: string[];
@@ -17,10 +17,10 @@ export interface LanguagePlugin {
 **`declares`** says whether a line declares the name. Use `patterns`, and write `NAME` where the name goes:
 
 ```ts
-import type { LanguagePlugin } from "../types.js";
+import type { LanguageRules } from "../types.js";
 import { patterns } from "./patterns.js";
 
-export const lua: LanguagePlugin = {
+export const lua: LanguageRules = {
   extensions: [".lua"],
   comments: ["--"],
   declares: patterns(/\blocal\s+NAME/, /\bfunction\s+NAME\s*\(/, /^\s*NAME\s*=(?!=)/),
