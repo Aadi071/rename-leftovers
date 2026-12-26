@@ -1,0 +1,21 @@
+name: Wrong result
+description: A place is not left over, a leftover is missing, or a suggestion is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `rename-leftovers`
+      description: Remove anything private first. The command and one place are enough when they show the problem
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: For a missing leftover, please add the line that has it
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of rename-leftovers and Node

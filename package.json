@@ -1,0 +1,60 @@
+{
+  "name": "rename-leftovers",
+  "version": "0.1.0",
+  "description": "Find what still uses the old name after a rename: docs, env files, SQL, scripts and comments, in every spelling.",
+  "keywords": [
+    "rename",
+    "refactoring",
+    "naming",
+    "camelcase",
+    "snake-case",
+    "code-review",
+    "pull-request",
+    "github-actions"
+  ],
+  "license": "MIT",
+  "author": "Aadi071",
+  "homepage": "https://github.com/Aadi071/rename-leftovers#readme",
+  "bugs": "https://github.com/Aadi071/rename-leftovers/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aadi071/rename-leftovers.git"
+  },
+  "type": "module",
+  "bin": {
+    "rename-leftovers": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "npm run build && tsc",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "picomatch": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/picomatch": "^4.0.3",
+    "ajv": "^8.20.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

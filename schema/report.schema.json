@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rename-leftovers report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["base", "head", "concept", "renames", "hidden", "notes", "unread"],
+  "properties": {
+    "base": { "type": "string", "description": "Commit that was compared with. Empty for names given by hand" },
+    "head": { "type": "string", "description": "Commit that was searched, or \"working folder\"" },
+    "concept": { "type": "boolean", "description": "Whether the changed word was also searched for on its own and inside other names" },
+    "renames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["old", "new", "kind", "times", "leftovers"],
+        "properties": {
+          "old": { "type": "string" },
+          "new": { "type": ["string", "null"], "description": "null when it became several names, or when no new name was given" },
+          "kind": { "enum": ["name", "file"] },
+          "times": { "type": "integer", "minimum": 0, "description": "How often the change replaces the old name. 0 for a name given by hand" },
+          "leftovers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line", "column", "found", "suggestion", "group", "where", "text"],
+              "properties": {
+                "file": { "type": "string", "description": "Path from the repo root" },
+                "line": { "type": "integer", "minimum": 0, "description": "0 when the name is in the path itself" },
+                "column": { "type": "integer", "minimum": 0 },
+                "found": { "type": "string", "description": "The old name as it is written there" },
+                "suggestion": { "type": ["string", "null"], "description": "The new name in the same spelling" },
+                "group": { "enum": ["likely", "check"], "description": "\"check\" can also be another thing with the same name" },
+                "where": { "enum": ["code", "comment", "string", "docs", "other", "path"] },
+                "text": { "type": "string", "description": "The line, shortened around the name when it is very long" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hidden": { "type": "integer", "minimum": 0, "description": "Places that the config file or a comment in the line hides" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "unread": {
+      "type": "array",
+      "description": "Files that were not searched",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "problem"],
+        "properties": { "file": { "type": "string" }, "problem": { "type": "string" } }
+      }
+    }
+  }
+}
