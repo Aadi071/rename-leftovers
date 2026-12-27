@@ -93,7 +93,7 @@ This keeps one comment up to date, and makes none when nothing is left over. Pul
 With `--base`, the rules are stricter, because nobody said what was renamed:
 
 - A name counts as renamed when the change removes its declaration, declares the new name, and puts the new one in its place. This must happen at least twice, or once when both names share a word.
-- When the old name is still declared somewhere, the tool stays silent.
+- When the old name is still declared somewhere, or the change itself writes it as often as it removes it, the tool stays silent.
 - A spelling that code still uses is probably another name, so it goes to "Check". So does a spelling with dashes, because classes and web addresses often have the same words by chance.
 - Places to check are only counted. `--concept` lists them.
 
