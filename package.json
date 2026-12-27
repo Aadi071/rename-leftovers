@@ -1,6 +1,6 @@
 {
   "name": "rename-leftovers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find what still uses the old name after a rename: docs, env files, SQL, scripts and comments, in every spelling.",
   "keywords": [
     "rename",
