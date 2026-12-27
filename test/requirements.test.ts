@@ -32,6 +32,19 @@ describe("F2: swaps that are not renames give no result", () => {
     expect(report.renames).toEqual([]);
   });
 
+  test("a name that the change itself writes again as often", async () => {
+    const code = (name: string) => `const ${name} = 1;\nload(${name});\nload(${name});\n`;
+    const added = "print(order.shopId);\nprint(user.shopId);\nprint(cart.shopId);\n";
+    const report = await compareFiles({ "a.js": code("shopId"), "b.js": "", "README.md": "Each row has a `shopId`.\n" }, { "a.js": code("firstDay"), "b.js": added });
+    expect(report.renames).toEqual([]);
+  });
+
+  test("but a variable that is still read from the old setting does count", async () => {
+    const code = (name: string) => `const ${name} = process.env.API_TOKEN;\nsend(${name});\n`;
+    const report = await compareFiles({ "a.js": code("API_TOKEN"), ".env.example": "API_TOKEN=1\n" }, { "a.js": code("ACCESS_TOKEN") });
+    expect(all(report).map(brief)).toEqual([".env.example:1 API_TOKEN -> ACCESS_TOKEN check", "a.js:1 API_TOKEN -> ACCESS_TOKEN check"]);
+  });
+
   test("a call that is replaced by another function of the repo", async () => {
     const helpers = "export function loadUsers() {}\nexport function fetchUsers() {}\n";
     const report = await compareFiles(

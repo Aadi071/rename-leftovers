@@ -118,6 +118,13 @@ function declarations(lines: Line[], names: Set<string>): Map<string, { code: bo
   return found;
 }
 
+/** How often each name is in these lines. */
+function uses(lines: Line[]): Map<string, number> {
+  const count = new Map<string, number>();
+  for (const { text } of lines) for (const [name] of text.matchAll(/[\w$]+/g)) count.set(name, (count.get(name) ?? 0) + 1);
+  return count;
+}
+
 export async function detect(root: string, base: string, head: string | undefined, minLength: number, skip: (file: string) => boolean): Promise<{ candidates: Candidate[]; moved: { old: string; new: string }[]; notes: string[] }> {
   const [diff, moved] = await Promise.all([wordDiff(root, base, head), movedFiles(root, base, head)]);
   return { ...renamesIn(diff, minLength, skip), moved };
@@ -130,7 +137,9 @@ export function renamesIn(diff: string, minLength: number, skip: (file: string) 
   const [was, is] = [declarations(removed, new Set(likely.map((pair) => pair.old))), declarations(added, new Set(likely.map((pair) => pair.new)))];
   const candidates: Candidate[] = [];
   // Both must be declared in the change. Otherwise, using another library function would look like a rename.
-  const renamed = likely.filter((pair) => was.has(pair.old) && is.has(pair.new));
+  // A change that writes the old name as often as it removes it still uses that name.
+  const [before, after] = [uses(removed), uses(added)];
+  const renamed = likely.filter((pair) => was.has(pair.old) && is.has(pair.new) && (after.get(pair.old) ?? 0) < (before.get(pair.old) ?? 0));
   for (const [old, list] of Map.groupBy(renamed, (pair) => pair.old)) {
     if (was.get(old)!.code && !list.some(({ used }) => used)) continue;
     const [best, second] = list.sort((a, b) => b.times - a.times);
